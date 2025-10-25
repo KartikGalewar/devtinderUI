@@ -8,13 +8,15 @@ import { BASE_URL } from "../Constants";
 const Login = () => {
   const [email, setEmail] = useState("elon@gmail.com");
   const [password, setPassword] = useState("elon@123");
+  const [error, setError] = useState("");
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleLogin = async () => {
     try {
       const user = await axios.post(
-        BASE_URL+"login",
+        BASE_URL + "/login",
         {
           email,
           password,
@@ -27,6 +29,7 @@ const Login = () => {
       dispatch(addUser(user.data));
       return navigate("/");
     } catch (err) {
+      setError(err?.response?.data?.Error || "something went wrong");
       console.log("error", err);
     }
   };
@@ -56,6 +59,7 @@ const Login = () => {
               placeholder="Type here"
             />
           </fieldset>
+          {error && <p className="text-red-500">{error}</p>}
           <div className="card-actions justify-end">
             <button className="btn btn-primary" onClick={handleLogin}>
               Log In
